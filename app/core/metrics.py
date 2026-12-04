@@ -22,6 +22,11 @@ LATENCY = Histogram(
     ["protocol", "operation"],
     buckets=(0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0),
 )
+CACHE_LOOKUPS = Counter(  # for hit-ratio
+    "local_cache_lookups_total",
+    "In-process cache lookups in GetCounters: hit = found, miss = went to Redis.",
+    ["result"],
+)
 
 
 @contextmanager

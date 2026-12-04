@@ -12,6 +12,7 @@ import asyncpg
 from redis.asyncio import Redis
 
 from app.core.cache import load_from_db, post_key
+from app.core.local_cache import local_cache
 
 
 @dataclass
@@ -28,13 +29,31 @@ async def get_counters(
     """`pool` may be a read replica: it only reads. A replica is a few ms behind the primary,
     well inside the 2 s eventual consistency limit."""
     # 1. Read all hashes from Redis in one pipeline.
-    pipe = redis.pipeline()
-    for pid in post_ids:
-        pipe.hmget(post_key(pid), "likes", "views")
-    results = await pipe.execute()
-
+    # 0. In-process cache first (L1): no network at all.
     counts: dict[int, tuple[int, int]] = {}
+    need: list[int] = []
+    for pid in post_ids:
+        hit = local_cache.get(pid)
+        if hit is None:
+            need.append(pid)
+        else:
+            counts[pid] = hit
+
+    # 1. The rest from Redis (L2), in one pipeline.
     misses: list[int] = []
+    if need:
+        pipe = redis.pipeline()
+        for pid in need:
+            pipe.hmget(post_key(pid), "likes", "views")
+        results = await pipe.execute()
+        # strict=True gives an error if the two lists have different lengths.
+        for pid, (likes, views) in zip(need, results, strict=True):
+            if likes is None or views is None:
+                misses.append(pid)
+            else:
+                counts[pid] = (int(likes), int(views))
+                local_cache.put(pid, int(likes), int(views))
+
     # strict=True gives an error if the two lists have different lengths.
     for pid, (likes, views) in zip(post_ids, results, strict=True):
         if likes is None or views is None:
@@ -43,8 +62,11 @@ async def get_counters(
             counts[pid] = (int(likes), int(views))
 
     # 2. Cache-aside: on a miss, read Postgres and fill Redis.
-    if misses:  # if the list isn't empty,
-        counts.update(await load_from_db(redis, pool, misses))
+    if misses:
+        loaded = await load_from_db(redis, pool, misses)
+        counts.update(loaded)
+        for pid, (likes, views) in loaded.items():
+            local_cache.put(pid, likes, views)
 
     # 3. liked_by_me with one query.
     liked: set[int] = set()

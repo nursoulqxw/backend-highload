@@ -23,6 +23,7 @@ from app.core.errors import BACKEND_ERRORS
 from app.core.events import publisher
 from app.core.faults import FaultInjector
 from app.core.likes import like_post, unlike_post
+from app.core.local_cache import local_cache
 from app.core.metrics import render_metrics, track_request
 from app.core.resources import create_pool, create_read_pool, create_redis
 from app.core.views import record_view, record_views
@@ -113,6 +114,7 @@ async def start_server(settings: Settings, port: int) -> tuple[grpc.aio.Server, 
     read_pool = await create_read_pool(settings, pool)
     redis = create_redis(settings)
     await publisher.start(settings)
+    local_cache.configure(settings.local_cache_ttl_seconds, settings.local_cache_max_size)
     service = CounterService(pool, redis, FaultInjector.from_settings(settings), read_pool)
 
     # so_reuseport: several processes can listen on the same port. The Linux kernel

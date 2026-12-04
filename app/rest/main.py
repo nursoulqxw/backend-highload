@@ -11,6 +11,7 @@ from app.config import get_settings
 from app.core.errors import BACKEND_ERRORS
 from app.core.events import publisher
 from app.core.faults import FaultInjector
+from app.core.local_cache import local_cache
 from app.core.metrics import render_metrics
 from app.core.resources import create_pool, create_read_pool, create_redis
 from app.rest.routes import router
@@ -28,6 +29,7 @@ async def lifespan(app: FastAPI):
     app.state.redis = create_redis(settings)
     app.state.faults = FaultInjector.from_settings(settings)
     await publisher.start(settings)
+    local_cache.configure(settings.local_cache_ttl_seconds, settings.local_cache_max_size)
     try:
         yield
     finally:

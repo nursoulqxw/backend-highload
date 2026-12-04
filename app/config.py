@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
     # Kafka (SIS #4). Empty = Kafka is off (tests, old setup): events are not sent.
     kafka_bootstrap: str = ""
+    # In-process cache for GetCounters (SIS #4). 0 = off (tests need fresh reads).
+    local_cache_ttl_seconds: float = 0.0
+    local_cache_max_size: int = 100_000
     db_pool_min: int = 2
     db_pool_max: int = 10  # per process! N processes x 10 must stay below Postgres max_connections
 
