@@ -1,0 +1,44 @@
+# Postgres for the cluster. Simple on purpose: no volume, so the data is lost if the pod
+# restarts. Fine for a load test; in production: a StatefulSet with a volume, or a managed DB.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: t7
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: postgres }
+  template:
+    metadata:
+      labels: { app: postgres }
+    spec:
+      # Kubernetes adds env vars like POSTGRES_PORT=tcp://10.96... for every Service.
+      # Some images read such vars and break, so we turn this off everywhere.
+      enableServiceLinks: false
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          env:
+            - { name: POSTGRES_USER, value: postgres }
+            - { name: POSTGRES_PASSWORD, value: postgres }
+            - { name: POSTGRES_DB, value: counters }
+          ports:
+            - containerPort: 5432
+          readinessProbe:  # the Service sends traffic only when this passes
+            exec:
+              command: ["pg_isready", "-U", "postgres", "-d", "counters"]
+            periodSeconds: 3
+          resources:
+            requests: { cpu: 250m, memory: 256Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: t7
+spec:
+  selector: { app: postgres }
+  ports:
+    - port: 5432

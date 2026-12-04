@@ -1,0 +1,12 @@
+# Local Kubernetes cluster: one node = one Docker container on the Mac.
+#   kind create cluster --config k8s/kind.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: t7
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # The REST API will be a NodePort on 30080 inside the cluster;
+      # this makes it reachable on the Mac as localhost:8080.
+      - containerPort: 30080
+        hostPort: 8080
