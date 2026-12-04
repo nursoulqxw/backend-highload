@@ -20,6 +20,7 @@ from redis.asyncio import Redis
 from app.config import Settings, get_settings
 from app.core.counters import get_counters
 from app.core.errors import BACKEND_ERRORS
+from app.core.events import publisher
 from app.core.faults import FaultInjector
 from app.core.likes import like_post, unlike_post
 from app.core.metrics import render_metrics, track_request
@@ -111,6 +112,7 @@ async def start_server(settings: Settings, port: int) -> tuple[grpc.aio.Server, 
     pool = await create_pool(settings)
     read_pool = await create_read_pool(settings, pool)
     redis = create_redis(settings)
+    await publisher.start(settings)
     service = CounterService(pool, redis, FaultInjector.from_settings(settings), read_pool)
 
     # so_reuseport: several processes can listen on the same port. The Linux kernel
@@ -124,6 +126,7 @@ async def start_server(settings: Settings, port: int) -> tuple[grpc.aio.Server, 
 
 async def stop_server(server: grpc.aio.Server, service: CounterService, grace: float = 5.0) -> None:
     await server.stop(grace)  # finish running calls, refuse new ones
+    await publisher.stop()
     await service.redis.aclose()
     if service.read_pool is not service.pool:
         await service.read_pool.close()

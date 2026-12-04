@@ -1,4 +1,4 @@
-.PHONY: install proto test lint bench up down
+.PHONY: install proto test lint bench up down fix
 
 # Generate Python code from proto/counter.proto into app/grpc_api/generated/.
 # The "-I app/grpc_api/generated=proto" trick makes the generated code use
@@ -28,3 +28,7 @@ up:
 
 down:
 	docker compose down
+
+fix:
+	poetry run ruff check --fix .
+	poetry run ruff format .

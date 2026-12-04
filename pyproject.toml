@@ -19,6 +19,7 @@ dependencies = [
     "grpcio-tools==1.85.0",
     "protobuf==7.36.2",
     "prometheus-client==0.26.0",
+    "aiokafka (>=0.15.0,<0.16.0)",
 ]
 
 [tool.poetry]

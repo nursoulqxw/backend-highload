@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     # True when DATABASE_URL points to PgBouncer (transaction mode). See resources.py.
     db_behind_pgbouncer: bool = False
     redis_url: str = "redis://localhost:6379/0"
+    # Kafka (SIS #4). Empty = Kafka is off (tests, old setup): events are not sent.
+    kafka_bootstrap: str = ""
     db_pool_min: int = 2
     db_pool_max: int = 10  # per process! N processes x 10 must stay below Postgres max_connections
 
