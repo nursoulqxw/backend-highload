@@ -1,0 +1,33 @@
+# Adds / removes rest-api pods by CPU.
+# desired pods = ceil(current pods * current CPU% / 60%), CPU% is of requests.cpu (200m).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: rest-api
+  namespace: t7
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: rest-api
+  minReplicas: 1
+  # 8 x DB pool 5 = 40 Postgres connections: must fit max_connections (see config.yaml).
+  maxReplicas: 8
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0  # react to load at once
+      policies:
+        - type: Percent
+          value: 100  # at most double the pods
+          periodSeconds: 15  # every 15 s
+    scaleDown:
+      # Wait 60 s of low load before removing pods (default is 300 s).
+      # Stops "flapping": add, remove, add, remove on a jumpy load.
+      stabilizationWindowSeconds: 60
