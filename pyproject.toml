@@ -1,4 +1,41 @@
 # Code style: run `ruff check .` (lint) and `ruff format .` (formatting).
+[project]
+name = "t7-counter"
+version = "0.1.0"
+description = "T7 like & view counter"
+requires-python = ">=3.12,<3.13"
+# Нужно приложению в проде (попадёт в Docker-образ)
+dependencies = [
+    "fastapi==0.156.7",
+    "uvicorn[standard]==0.54.0",
+    "asyncpg==0.32.0",
+    "redis==8.1.0",
+    "pydantic==2.14.1",
+    "pydantic-settings==2.16.1",
+    "alembic==1.20.0",
+    "SQLAlchemy[asyncio]==2.1.5",
+    "httpx==0.28.1",
+    "grpcio==1.85.0",
+    "grpcio-tools==1.85.0",
+    "protobuf==7.36.2",
+    "prometheus-client==0.26.0",
+]
+
+[tool.poetry]
+package-mode = false  # это сервис, а не библиотека: Poetry не будет его "упаковывать"
+
+# Только для разработки: тесты, графики, стиль кода (в Docker-образ НЕ попадут)
+[tool.poetry.group.dev.dependencies]
+pytest = "9.1.1"
+pytest-asyncio = "1.4.0"
+testcontainers = { version = "4.15.0", extras = ["postgres", "redis"] }
+matplotlib = "3.11.2"
+ruff = "0.17.3"
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
 [tool.ruff]
 line-length = 110
 target-version = "py312"

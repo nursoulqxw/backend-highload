@@ -1,21 +1,23 @@
-.PHONY: proto test lint bench up down
+.PHONY: install proto test lint bench up down
 
 # Generate Python code from proto/counter.proto into app/grpc_api/generated/.
 # The "-I app/grpc_api/generated=proto" trick makes the generated code use
 # full imports (from app.grpc_api.generated import counter_pb2).
 proto:
-	python -m grpc_tools.protoc \
+	poetry run python -m grpc_tools.protoc \
 		-I app/grpc_api/generated=proto \
 		--python_out=. --pyi_out=. --grpc_python_out=. \
 		app/grpc_api/generated/counter.proto
 
-test:
-	pytest -v
+install:
+	poetry install
 
-# Code style: lint + formatting check.
+test:
+	poetry run pytest -v
+
 lint:
-	ruff check .
-	ruff format --check .
+	poetry run ruff check .
+	poetry run ruff format --check .
 
 # Runs inside Docker, next to the servers (see the benchmark service in docker-compose.yml).
 bench:
