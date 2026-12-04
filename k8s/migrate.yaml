@@ -1,0 +1,19 @@
+# Runs the database migrations ONCE. The API pods do not run them
+# (5 pods starting together would run 5 migrations at the same time).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  namespace: t7
+spec:
+  backoffLimit: 10
+  template:
+    spec:
+      enableServiceLinks: false
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          image: t7-app:1
+          command: ["alembic", "upgrade", "head"]
+          envFrom:
+            - configMapRef: { name: app-config }

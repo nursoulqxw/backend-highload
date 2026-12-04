@@ -1,0 +1,14 @@
+# Settings for all our pods. They become env vars (see envFrom in the deployments).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: t7
+data:
+  DATABASE_URL: postgresql://postgres:postgres@postgres:5432/counters
+  REDIS_URL: redis://redis:6379/0
+  KAFKA_BOOTSTRAP: kafka:9092
+  LOCAL_CACHE_TTL_SECONDS: "1.0"
+  # Up to 8 API pods (HPA max) x 5 = 40 connections + consumer 2 + worker 2 < max_connections 100
+  DB_POOL_MIN: "1"
+  DB_POOL_MAX: "5"

@@ -1,0 +1,49 @@
+# Kafka consumer: events -> Postgres (main path).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consumer
+  namespace: t7
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: consumer }
+  template:
+    metadata:
+      labels: { app: consumer }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: consumer
+          image: t7-app:1
+          command: ["python", "-m", "app.consumer"]
+          envFrom:
+            - configMapRef: { name: app-config }
+          resources:
+            requests: { cpu: 100m, memory: 96Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+---
+# Sync worker: dirty_posts -> Postgres (fallback path when Kafka is down).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sync-worker
+  namespace: t7
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: sync-worker }
+  template:
+    metadata:
+      labels: { app: sync-worker }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: sync-worker
+          image: t7-app:1
+          command: ["python", "-m", "app.worker"]
+          envFrom:
+            - configMapRef: { name: app-config }
+          resources:
+            requests: { cpu: 100m, memory: 96Mi }
+            limits: { cpu: 500m, memory: 256Mi }

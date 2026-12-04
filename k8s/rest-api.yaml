@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rest-api
+  namespace: t7
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: rest-api }
+  template:
+    metadata:
+      labels: { app: rest-api }
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: rest-api
+          image: t7-app:1
+          # ONE process per pod. We scale with more pods, not with --workers.
+          command: ["uvicorn", "app.rest.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+          envFrom:
+            - configMapRef: { name: app-config }
+          ports:
+            - containerPort: 8000
+          # Ready = Postgres and Redis answer. Not ready -> no traffic to this pod.
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            periodSeconds: 5
+          # Alive = the process answers on its port. NOT /health: if Postgres is down,
+          # restarting every API pod would not fix it (cascading failure).
+          livenessProbe:
+            tcpSocket: { port: 8000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 200m, memory: 128Mi }  # HPA counts CPU % of this request
+            limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rest-api
+  namespace: t7
+spec:
+  type: NodePort
+  selector: { app: rest-api }
+  ports:
+    - port: 8000
+      targetPort: 8000
+      nodePort: 30080  # -> localhost:8080 on the Mac (see k8s/kind.yaml)
