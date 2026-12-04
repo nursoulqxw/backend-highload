@@ -26,6 +26,35 @@ WHERE (post_counters.likes, post_counters.views) IS DISTINCT FROM (EXCLUDED.like
 """
 
 
+async def save_posts(pool: asyncpg.Pool, redis: Redis, post_ids: list[int]) -> int:
+    """Read the CURRENT counts of these posts from Redis and upsert them into Postgres.
+
+    Idempotent: saving the same post twice writes the same numbers.
+    Used by the sync worker (dirty_posts) and by the Kafka consumer (post-changed events).
+    Returns how many posts were written.
+    """
+    pipe = redis.pipeline()
+    for post_id in post_ids:
+        pipe.hmget(post_key(post_id), "likes", "views")
+    results = await pipe.execute()
+
+    rows = sorted(  # sorted by post_id: two writers lock rows in the same order -> no deadlock
+        (post_id, int(likes), int(views))
+        for post_id, (likes, views) in zip(post_ids, results, strict=True)
+        if likes is not None and views is not None
+    )
+    if not rows:
+        return 0
+    ids, likes, views = (list(col) for col in zip(*rows, strict=True))
+    async with pool.acquire() as conn, conn.transaction():
+        # post_counters is a COPY (the live values are in Redis). If Postgres crashes,
+        # we may lose the last ~0.6 s of this copy; Redis still has the values.
+        # So we do not wait for the WAL flush to disk: commits are much cheaper.
+        await conn.execute("SET LOCAL synchronous_commit = off")
+        await conn.execute(UPSERT_SQL, ids, likes, views)
+    return len(rows)
+
+
 async def sync_once(pool: asyncpg.Pool, redis: Redis, batch_size: int = 1000) -> int:
     """Flush all dirty posts to Postgres. Returns how many posts were written."""
     total = 0
@@ -33,31 +62,13 @@ async def sync_once(pool: asyncpg.Pool, redis: Redis, batch_size: int = 1000) ->
         ids = await redis.spop(DIRTY_POSTS, batch_size)
         if not ids:
             return total
-
-        pipe = redis.pipeline()
-        for pid in ids:
-            pipe.hmget(post_key(int(pid)), "likes", "views")
-        results = await pipe.execute()
-
-        rows = sorted(  # sorted by post_id: two writers lock rows in the same order -> no deadlock
-            (int(pid), int(likes), int(views))
-            for pid, (likes, views) in zip(ids, results, strict=True)
-            if likes is not None and views is not None
-        )
-        if rows:
-            post_ids, likes, views = (list(col) for col in zip(*rows, strict=True))
-            try:
-                async with pool.acquire() as conn, conn.transaction():
-                    # post_counters is a COPY (the live values are in Redis). If Postgres crashes,
-                    # we may lose the last ~0.6 s of this copy; Redis still has the values.
-                    # So we do not wait for the WAL flush to disk: commits are much cheaper.
-                    await conn.execute("SET LOCAL synchronous_commit = off")
-                    await conn.execute(UPSERT_SQL, post_ids, likes, views)
-            except BaseException:
-                # SPOP already took these ids out of dirty_posts -> put them back, the next round retries.
-                await redis.sadd(DIRTY_POSTS, *post_ids)
-                raise
-        total += len(rows)
+        post_ids = [int(pid) for pid in ids]
+        try:
+            total += await save_posts(pool, redis, post_ids)
+        except BaseException:
+            # SPOP already took these ids out of dirty_posts -> put them back, the next round retries.
+            await redis.sadd(DIRTY_POSTS, *post_ids)
+            raise
 
 
 async def run() -> None:

@@ -80,6 +80,14 @@ services:
       # Wait for rest-api, because rest-api runs the migrations.
       rest-api: { condition: service_healthy }
 
+  consumer:
+    build: .
+    command: ["python", "-m", "app.consumer"]
+    environment: *app-env
+    depends_on:
+      rest-api: { condition: service_healthy }  # rest-api runs the migrations
+      kafka-init: { condition: service_completed_successfully }
+
   prometheus:
     image: prom/prometheus:v3.5.0
     volumes:
@@ -143,5 +151,14 @@ services:
       interval: 5s
       timeout: 10s
       retries: 30
+
+  # One-shot: creates the topic and exits. --if-not-exists = safe to run again.
+  kafka-init:
+    image: apache/kafka:3.9.0
+    entrypoint: ["/opt/kafka/bin/kafka-topics.sh"]
+    command: ["--bootstrap-server", "kafka:9092", "--create", "--if-not-exists",
+              "--topic", "post-changed", "--partitions", "6", "--replication-factor", "1"]
+    depends_on:
+      kafka: { condition: service_healthy }
 volumes:
   pgdata:
