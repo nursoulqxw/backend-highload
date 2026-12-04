@@ -10,6 +10,7 @@ import logging
 from aiokafka import AIOKafkaProducer
 
 from app.config import Settings
+from app.core.breaker import CircuitBreaker
 
 log = logging.getLogger("events")
 
@@ -22,6 +23,7 @@ SEND_TIMEOUT_SECONDS = 0.05
 class EventPublisher:
     def __init__(self) -> None:
         self.producer: AIOKafkaProducer | None = None  # None = Kafka is off
+        self.breaker = CircuitBreaker("kafka")
 
     async def start(self, settings: Settings) -> None:
         if not settings.kafka_bootstrap:
@@ -49,10 +51,10 @@ class EventPublisher:
     async def post_changed(self, post_ids: list[int]) -> None:
         """Fire and forget: we do NOT wait until Kafka confirms.
 
-        A lost event is not a lost count: the count is already in Redis, and the post is also
-        in dirty_posts (the old path) for now.
+        If Kafka is off or the breaker is open, we skip it. Nothing is lost:
+        the post is also in dirty_posts, and the sync worker saves it (the fallback path).
         """
-        if self.producer is None:
+        if self.producer is None or not self.breaker.allow():
             return
         try:
             async with asyncio.timeout(SEND_TIMEOUT_SECONDS):
@@ -61,7 +63,10 @@ class EventPublisher:
                     # Same key -> same partition -> events of one post stay in order.
                     await self.producer.send(TOPIC, key=key, value=key)
         except Exception as exc:
-            log.warning("Kafka send failed: %s", exc)
+            self.breaker.record_failure()
+            log.warning("Kafka send failed: %r", exc)
+        else:
+            self.breaker.record_success()
 
 
 # One publisher per process. REST and gRPC start it at startup.
