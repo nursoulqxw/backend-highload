@@ -634,11 +634,3 @@ it takes ~25% of the gRPC server's CPU.**
 
 **So the most important decision for 20K was batching, then the protocol.** gRPC still wins on
 size (3.2x) and on the tail under heavy load.
-
-## AI use
-
-Claude (Anthropic) was used as a working tool: to write and refactor code, tests, load-test
-scripts and Docker config, to run the benchmarks, and to draft the docs. The design decisions
-(gRPC, batching, Lua scripts, the cold key rule) and every number were checked and explained
-by the author; all numbers come from measurements in `benchmark/`.
-

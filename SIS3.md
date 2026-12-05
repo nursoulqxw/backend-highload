@@ -397,9 +397,3 @@ raw results in [benchmark/db/](benchmark/db/).
   monitored (or limited with `max_slot_wal_keep_size`).
 - The experiments (E3) write random values into `post_counters` of hot posts, so after them the
   counters no longer match the `likes` table. Fine for a benchmark database; reseed for demos.
-
-## AI use
-
-Claude (Anthropic) was used to write code and scripts, run the benchmarks and draft this report.
-Every number comes from a measurement in [benchmark/db/](benchmark/db/); the design decisions and
-their trade-offs were reviewed and explained by the author.

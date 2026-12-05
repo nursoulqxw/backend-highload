@@ -181,9 +181,3 @@ make bench     # SIS #2 benchmark: REST vs gRPC (inside Docker)
 | k8s load test, one laptop | 1 pod 369/s, 8 pods 127/s; node CPU 77–87% | [SIS4.md](SIS4.md) |
 
 Everything was measured on one laptop (M2, Docker 8 CPU / ~4 GB), so treat the numbers as trends, not limits of the design.
-
-## AI use
-
-Claude (Anthropic) was used as a working tool: to write and refactor code, tests, load-test
-scripts and configs, and to draft the docs. The design decisions and every number were checked
-and explained by the author. All numbers come from measurements in `benchmark/`.
