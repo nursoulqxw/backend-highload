@@ -1,7 +1,7 @@
 # T7 Like & View Counter: SIS #2 and SIS #3
 
 A walkthrough of what was built, the measured results, and the reasons behind them.
-Full reports: [README.md](README.md) (SIS #2), [SIS3.md](SIS3.md) (SIS #3). Raw numbers: [benchmark/](benchmark/).
+Full reports: [SIS2.md](SIS2.md) (SIS #2), [SIS3.md](SIS3.md) (SIS #3). Raw numbers: [benchmark/](benchmark/).
 
 ---
 

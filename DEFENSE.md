@@ -1,6 +1,6 @@
 # Defense notes — T7 Like & View Counter (SIS #2 and SIS #3)
 
-- SIS #2 (protocol, 20K increments/s): this file, part 1. Details: [README.md](README.md).
+- SIS #2 (protocol, 20K increments/s): this file, part 1. Details: [SIS2.md](SIS2.md).
 - SIS #3 (database tuning): this file, part 2. Details: [SIS3.md](SIS3.md).
   A Russian version of part 2: [DEFENSE_SIS3_RU.md](DEFENSE_SIS3_RU.md).
 

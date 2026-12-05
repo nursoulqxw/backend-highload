@@ -1,6 +1,6 @@
 # Понять проект за 30 минут (для себя)
 
-Это объяснение «на пальцах». Полные детали: [README.md](README.md) (SIS #2), [SIS3.md](SIS3.md) (SIS #3).
+Это объяснение «на пальцах». Полные детали: [SIS2.md](SIS2.md) (SIS #2), [SIS3.md](SIS3.md) (SIS #3).
 Шпаргалки к защите: [DEFENSE.md](DEFENSE.md), [DEFENSE_SIS3_RU.md](DEFENSE_SIS3_RU.md).
 Английская версия этого файла: [STUDY_EN.md](STUDY_EN.md).
 

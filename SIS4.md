@@ -3,7 +3,7 @@
 Task: add caching, asynchronous processing (Kafka) and resilience patterns, deploy to Kubernetes
 with horizontal pod autoscaling, run a load test and analyse the bottleneck.
 
-Earlier reports: [README.md](README.md) (SIS #2), [SIS3.md](SIS3.md) (SIS #3).
+Earlier reports: [SIS2.md](SIS2.md) (SIS #2), [SIS3.md](SIS3.md) (SIS #3).
 Raw results of this SIS: [benchmark/k8s/](benchmark/k8s/).
 
 ---

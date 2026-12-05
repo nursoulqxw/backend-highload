@@ -1,6 +1,6 @@
 # Understand the project in 30 minutes (study notes)
 
-A plain-words explanation. Full details: [README.md](README.md) (SIS #2), [SIS3.md](SIS3.md) (SIS #3).
+A plain-words explanation. Full details: [SIS2.md](SIS2.md) (SIS #2), [SIS3.md](SIS3.md) (SIS #3).
 Defense cheat sheets: [DEFENSE.md](DEFENSE.md), [DEFENSE_SIS3_RU.md](DEFENSE_SIS3_RU.md).
 Russian version of this file: [STUDY_RU.md](STUDY_RU.md).
 
