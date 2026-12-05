@@ -1,0 +1,39 @@
+# k6 load test from INSIDE the cluster, against the rest-api Service.
+#   kubectl -n t7 create configmap k6-script --from-file=loadtest/increments.js   (once)
+#   kubectl apply -f k8s/loadtest.yaml
+#   kubectl -n t7 logs -f job/loadtest
+# Run again: kubectl -n t7 delete job loadtest, then apply again.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: loadtest
+  namespace: t7
+spec:
+  backoffLimit: 0  # a load test must not restart by itself
+  template:
+    spec:
+      enableServiceLinks: false
+      restartPolicy: Never
+      containers:
+        - name: k6
+          image: grafana/k6:1.0.0
+          # New user ids every run (from the clock): otherwise the views of run 2 are
+          # "already seen" (SET NX, 1 h) and the test measures the cheap duplicate path.
+          command:
+            - sh
+            - -c
+            - k6 run -q -e USER_BASE=$(( $(date +%s) % 100000 * 10000 + 1500000000 )) /scripts/increments.js
+          env:
+            - { name: PROTOCOL, value: rest }
+            - { name: MODE, value: batch }
+            - { name: RATE, value: "20000" }  # increments per second
+            - { name: DURATION, value: "180s" }
+            - { name: OUT, value: /tmp/summary.json }
+          volumeMounts:
+            - { name: script, mountPath: /scripts }
+          resources:
+            requests: { cpu: "1", memory: 256Mi }
+            limits: { cpu: "2", memory: 1Gi }
+      volumes:
+        - name: script
+          configMap: { name: k6-script }
