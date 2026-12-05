@@ -1,0 +1,178 @@
+Sat Dec  5 10:38:21 +05 2026
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+t7-control-plane   1764m        22%      2551Mi          65%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+consumer-56f76bd7c9-kc6vf      12m          51Mi            
+kafka-6877dcf4b6-nn27j         36m          456Mi           
+postgres-8bb4cf98d-fq6h6       22m          87Mi            
+redis-78df4dd5b9-jzvvm         45m          235Mi           
+rest-api-777668bc95-442x2      110m         61Mi            
+rest-api-777668bc95-dqlpx      93m          60Mi            
+rest-api-777668bc95-ghh4z      188m         60Mi            
+rest-api-777668bc95-k2v5c      89m          61Mi            
+rest-api-777668bc95-wcxs4      222m         60Mi            
+rest-api-777668bc95-x4p2d      101m         66Mi            
+rest-api-777668bc95-xfr4n      6m           73Mi            
+rest-api-777668bc95-zlwsw      93m          60Mi            
+sync-worker-57df55ff96-vtbgt   2m           44Mi            
+Sat Dec  5 10:38:37 +05 2026
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+t7-control-plane   428m         5%       2554Mi          65%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+consumer-56f76bd7c9-kc6vf      13m          51Mi            
+kafka-6877dcf4b6-nn27j         41m          456Mi           
+postgres-8bb4cf98d-fq6h6       17m          87Mi            
+redis-78df4dd5b9-jzvvm         35m          235Mi           
+rest-api-777668bc95-442x2      8m           61Mi            
+rest-api-777668bc95-dqlpx      168m         65Mi            
+rest-api-777668bc95-ghh4z      108m         66Mi            
+rest-api-777668bc95-k2v5c      147m         66Mi            
+rest-api-777668bc95-wcxs4      14m          60Mi            
+rest-api-777668bc95-x4p2d      93m          65Mi            
+rest-api-777668bc95-xfr4n      5m           73Mi            
+rest-api-777668bc95-zlwsw      2m           60Mi            
+sync-worker-57df55ff96-vtbgt   1m           44Mi            
+Sat Dec  5 10:38:53 +05 2026
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+t7-control-plane   6384m        79%      2879Mi          73%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+consumer-56f76bd7c9-kc6vf      90m          51Mi            
+kafka-6877dcf4b6-nn27j         134m         477Mi           
+loadtest-xmx8c                 1138m        180Mi           
+postgres-8bb4cf98d-fq6h6       627m         189Mi           
+redis-78df4dd5b9-jzvvm         397m         245Mi           
+rest-api-777668bc95-442x2      412m         69Mi            
+rest-api-777668bc95-dqlpx      168m         65Mi            
+rest-api-777668bc95-ghh4z      108m         66Mi            
+rest-api-777668bc95-k2v5c      319m         70Mi            
+rest-api-777668bc95-wcxs4      407m         68Mi            
+rest-api-777668bc95-x4p2d      338m         69Mi            
+rest-api-777668bc95-xfr4n      263m         74Mi            
+rest-api-777668bc95-zlwsw      209m         67Mi            
+sync-worker-57df55ff96-vtbgt   15m          44Mi            
+Sat Dec  5 10:39:09 +05 2026
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+t7-control-plane   6853m        85%      2857Mi          72%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+consumer-56f76bd7c9-kc6vf      70m          51Mi            
+kafka-6877dcf4b6-nn27j         108m         445Mi           
+loadtest-xmx8c                 1842m        235Mi           
+postgres-8bb4cf98d-fq6h6       424m         189Mi           
+redis-78df4dd5b9-jzvvm         592m         325Mi           
+rest-api-777668bc95-442x2      343m         70Mi            
+rest-api-777668bc95-dqlpx      327m         69Mi            
+rest-api-777668bc95-ghh4z      427m         68Mi            
+rest-api-777668bc95-k2v5c      362m         69Mi            
+rest-api-777668bc95-wcxs4      181m         69Mi            
+rest-api-777668bc95-x4p2d      401m         69Mi            
+rest-api-777668bc95-xfr4n      349m         74Mi            
+rest-api-777668bc95-zlwsw      331m         68Mi            
+sync-worker-57df55ff96-vtbgt   8m           44Mi            
+Sat Dec  5 10:39:25 +05 2026
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+t7-control-plane   6783m        84%      2960Mi          75%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+consumer-56f76bd7c9-kc6vf      70m          51Mi            
+kafka-6877dcf4b6-nn27j         88m          458Mi           
+loadtest-xmx8c                 1961m        243Mi           
+postgres-8bb4cf98d-fq6h6       372m         190Mi           
+redis-78df4dd5b9-jzvvm         936m         296Mi           
+rest-api-777668bc95-442x2      416m         71Mi            
+rest-api-777668bc95-dqlpx      393m         71Mi            
+rest-api-777668bc95-ghh4z      427m         68Mi            
+rest-api-777668bc95-k2v5c      308m         70Mi            
+rest-api-777668bc95-wcxs4      12m          69Mi            
+rest-api-777668bc95-x4p2d      387m         69Mi            
+rest-api-777668bc95-xfr4n      266m         74Mi            
+rest-api-777668bc95-zlwsw      387m         70Mi            
+sync-worker-57df55ff96-vtbgt   5m           44Mi            
+Sat Dec  5 10:39:41 +05 2026
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+t7-control-plane   6173m        77%      2970Mi          75%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+consumer-56f76bd7c9-kc6vf      84m          52Mi            
+kafka-6877dcf4b6-nn27j         138m         465Mi           
+loadtest-xmx8c                 1317m        260Mi           
+postgres-8bb4cf98d-fq6h6       308m         194Mi           
+redis-78df4dd5b9-jzvvm         690m         312Mi           
+rest-api-777668bc95-442x2      156m         68Mi            
+rest-api-777668bc95-dqlpx      340m         71Mi            
+rest-api-777668bc95-ghh4z      427m         69Mi            
+rest-api-777668bc95-k2v5c      472m         71Mi            
+rest-api-777668bc95-wcxs4      178m         69Mi            
+rest-api-777668bc95-x4p2d      269m         69Mi            
+rest-api-777668bc95-xfr4n      266m         74Mi            
+rest-api-777668bc95-zlwsw      246m         69Mi            
+sync-worker-57df55ff96-vtbgt   21m          44Mi            
+Sat Dec  5 10:39:57 +05 2026
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+t7-control-plane   6329m        79%      2913Mi          74%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+consumer-56f76bd7c9-kc6vf      84m          52Mi            
+kafka-6877dcf4b6-nn27j         138m         465Mi           
+loadtest-xmx8c                 1144m        252Mi           
+postgres-8bb4cf98d-fq6h6       398m         189Mi           
+redis-78df4dd5b9-jzvvm         745m         309Mi           
+rest-api-777668bc95-442x2      93m          68Mi            
+rest-api-777668bc95-dqlpx      460m         70Mi            
+rest-api-777668bc95-ghh4z      201m         69Mi            
+rest-api-777668bc95-k2v5c      141m         70Mi            
+rest-api-777668bc95-wcxs4      470m         70Mi            
+rest-api-777668bc95-x4p2d      414m         68Mi            
+rest-api-777668bc95-xfr4n      476m         74Mi            
+rest-api-777668bc95-zlwsw      486m         68Mi            
+sync-worker-57df55ff96-vtbgt   60m          44Mi            
+Sat Dec  5 10:40:13 +05 2026
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+t7-control-plane   6911m        86%      2902Mi          74%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+consumer-56f76bd7c9-kc6vf      139m         54Mi            
+kafka-6877dcf4b6-nn27j         121m         460Mi           
+loadtest-xmx8c                 1563m        280Mi           
+postgres-8bb4cf98d-fq6h6       408m         194Mi           
+redis-78df4dd5b9-jzvvm         745m         309Mi           
+rest-api-777668bc95-442x2      353m         69Mi            
+rest-api-777668bc95-dqlpx      381m         70Mi            
+rest-api-777668bc95-ghh4z      431m         69Mi            
+rest-api-777668bc95-k2v5c      12m          70Mi            
+rest-api-777668bc95-wcxs4      375m         69Mi            
+rest-api-777668bc95-x4p2d      398m         70Mi            
+rest-api-777668bc95-xfr4n      399m         75Mi            
+rest-api-777668bc95-zlwsw      420m         68Mi            
+sync-worker-57df55ff96-vtbgt   8m           44Mi            
+Sat Dec  5 10:40:28 +05 2026
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+t7-control-plane   6973m        87%      3006Mi          76%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+consumer-56f76bd7c9-kc6vf      89m          58Mi            
+kafka-6877dcf4b6-nn27j         108m         446Mi           
+loadtest-xmx8c                 1768m        292Mi           
+postgres-8bb4cf98d-fq6h6       408m         194Mi           
+redis-78df4dd5b9-jzvvm         597m         332Mi           
+rest-api-777668bc95-442x2      438m         69Mi            
+rest-api-777668bc95-dqlpx      367m         71Mi            
+rest-api-777668bc95-ghh4z      303m         70Mi            
+rest-api-777668bc95-k2v5c      434m         71Mi            
+rest-api-777668bc95-wcxs4      390m         73Mi            
+rest-api-777668bc95-x4p2d      373m         71Mi            
+rest-api-777668bc95-xfr4n      384m         75Mi            
+rest-api-777668bc95-zlwsw      376m         69Mi            
+sync-worker-57df55ff96-vtbgt   13m          44Mi            
+Sat Dec  5 10:40:45 +05 2026
+NAME               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+t7-control-plane   6802m        85%      3061Mi          78%         
+NAME                           CPU(cores)   MEMORY(bytes)   
+consumer-56f76bd7c9-kc6vf      67m          62Mi            
+kafka-6877dcf4b6-nn27j         107m         446Mi           
+loadtest-xmx8c                 1591m        295Mi           
+postgres-8bb4cf98d-fq6h6       326m         192Mi           
+redis-78df4dd5b9-jzvvm         748m         420Mi           
+rest-api-777668bc95-442x2      396m         69Mi            
+rest-api-777668bc95-dqlpx      221m         70Mi            
+rest-api-777668bc95-ghh4z      377m         69Mi            
+rest-api-777668bc95-k2v5c      103m         68Mi            
+rest-api-777668bc95-wcxs4      183m         69Mi            
+rest-api-777668bc95-x4p2d      406m         70Mi            
+rest-api-777668bc95-xfr4n      283m         74Mi            
+rest-api-777668bc95-zlwsw      288m         70Mi            
+sync-worker-57df55ff96-vtbgt   18m          44Mi            
